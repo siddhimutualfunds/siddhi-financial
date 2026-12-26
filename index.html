@@ -88,7 +88,7 @@ footer .tag{color:var(--gold2);letter-spacing:2px;font-weight:700}
 <header>
   <div class="brand"><img src="siddhi-logo.jpg" alt="Siddhi Financial Consultancy logo"><div><h1>SIDDHI FINANCIAL<br>CONSULTANCY</h1><small>PLAN TODAY · SECURE TOMORROW · GROW FOREVER</small></div></div>
   <nav><a href="#why">কেন মিউচুয়াল ফান্ড</a><a href="#services">সেবা</a><a href="#calc">SIP ক্যালকুলেটর</a><a href="#about">আমাদের সম্পর্কে</a><a href="#contact">যোগাযোগ</a></nav>
-  <a class="cta" href="https://wa.me/919123831142">WhatsApp করুন</a>
+  <button id="langBtn" onclick="toggleLang()" style="background:var(--navy);color:#fff;border:none;padding:10px 16px;border-radius:30px;font-weight:700;cursor:pointer">EN</button> <a class="cta" href="https://wa.me/919123831142">WhatsApp করুন</a>
 </header>
 
 <div class="hero">
@@ -214,6 +214,49 @@ function calc(){
  document.getElementById('tot').textContent=f(tot);
 }
 ['amt','yr','rt'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+</script>
+
+<script>
+const EN={
+"কেন মিউচুয়াল ফান্ড":"Why Mutual Fund","সেবা":"Services","SIP ক্যালকুলেটর":"SIP Calculator","আমাদের সম্পর্কে":"About Us","যোগাযোগ":"Contact","WhatsApp করুন":"Chat on WhatsApp",
+"আপনার অর্থের সঠিক পরিকল্পনা করুন":"Plan Your Money the Right Way",
+"সিদ্ধি ফাইন্যান্সিয়াল কনসালট্যান্সি — কলকাতার বিশ্বস্ত মিউচুয়াল ফান্ড বিশেষজ্ঞ। SIP থেকে রিটায়ারমেন্ট পর্যন্ত, আপনার প্রতিটি আর্থিক লক্ষ্য পূরণে আমরা আপনার পাশে। বিনিয়োগের সঠিক পথ মিউচুয়াল ফান্ড।":"Siddhi Financial Consultancy — trusted mutual fund experts in Kolkata. From SIP to retirement, we help you reach every money goal. Mutual fund is the right way to invest.",
+"💬 বিনামূল্যে পরামর্শ নিন":"💬 Get Free Advice","SIP হিসাব করুন →":"Calculate SIP →",
+"থেকে SIP শুরু":"SIP starts from","বছরের অভিজ্ঞতা":"Years of experience","সপ্তাহে ৭ দিন সেবা":"Open 7 days a week","AMFI নিবন্ধিত":"AMFI Registered",
+"মিউচুয়াল ফান্ড সম্পর্কে জানুন":"Learn about Mutual Funds","কেন মিউচুয়াল ফান্ডে বিনিয়োগ করবেন?":"Why invest in Mutual Funds?",
+"কম বিনিয়োগে শুরু":"Start with small money","মাত্র ₹500 থেকে SIP শুরু করুন। ছোট পদক্ষেপেই বড় স্বপ্ন পূরণ সম্ভব।":"Start SIP from just ₹500. Small steps can fulfil big dreams.",
+"পেশাদার ফান্ড ম্যানেজার":"Expert fund managers","অভিজ্ঞ বিশেষজ্ঞরা আপনার অর্থ পরিচালনা করেন।":"Experienced experts manage your money.",
+"বৈচিত্র্যময় পোর্টফোলিও":"Spread-out investment","বিভিন্ন সেক্টরে বিনিয়োগ ছড়িয়ে ঝুঁকি কমানো হয়।":"Money is spread across sectors to reduce risk.",
+"তরলতা ও নমনীয়তা":"Easy to withdraw","প্রয়োজনে যেকোনো সময় অর্থ তুলতে পারবেন।":"You can take out money anytime when needed.",
+"ট্যাক্স সাশ্রয়":"Save tax","ELSS ফান্ডে বিনিয়োগ করে ₹1.5 লক্ষ পর্যন্ত কর ছাড় পান।":"Invest in ELSS and save tax up to ₹1.5 lakh.",
+"চক্রবৃদ্ধি সুদের শক্তি":"Power of compounding","দীর্ঘমেয়াদী SIP-এ আপনার অর্থ চক্রবৃদ্ধি হারে বৃদ্ধি পায়।":"Long-term SIP grows your money faster over time.",
+"আমাদের প্রতিশ্রুতি":"Our Promise","কেন সিদ্ধি ফাইন্যান্সিয়াল?":"Why Siddhi Financial?",
+"AMFI সার্টিফাইড":"AMFI Certified","ARN-363255 নিবন্ধিত বিতরণকারী।":"Registered distributor, ARN-363255.",
+"বিনামূল্যে পোর্টফোলিও রিভিউ":"Free Portfolio Review","বিনামূল্যে বিশ্লেষণ ও পরামর্শ।":"Free analysis and advice.",
+"লক্ষ্যভিত্তিক পরিকল্পনা":"Goal-based planning","প্রতিটি লক্ষ্যের জন্য কাস্টম প্ল্যান।":"A custom plan for every goal.",
+"সকাল ৮টা – রাত ১১টা":"8 AM – 11 PM","সপ্তাহের ৭ দিনই সেবা।":"Service 7 days a week.",
+"স্বচ্ছ পরামর্শ":"Honest advice","কোনো লুকানো চার্জ নেই।":"No hidden charges.",
+"স্থানীয় বিশেষজ্ঞ":"Local experts","কলকাতায়, বাংলা ভাষায় সেবা।":"In Kolkata, service in Bengali.",
+"আমাদের সেবা":"Our Services","আপনার প্রতিটি লক্ষ্যের জন্য পরিকল্পনা":"A plan for every goal of yours",
+"SIP বিনিয়োগ":"SIP Investment","লামসাম বিনিয়োগ":"Lumpsum Investment","ট্যাক্স সেভিং ELSS":"Tax Saving ELSS","অবসর পরিকল্পনা":"Retirement Planning","সন্তানের ভবিষ্যৎ লক্ষ্য":"Child's Future Goal","শিশু শিক্ষা পরিকল্পনা":"Child Education Plan","সম্পদ সৃষ্টি":"Wealth Creation","আর্থিক পরিকল্পনা":"Financial Planning","ঝুঁকি মূল্যায়ন":"Risk Assessment","এসডব্লিউপি (সিস্টেমেটিক উইথড্রয়াল প্ল্যান)":"SWP (Monthly Income Plan)","আপনার বিনিয়োগ বজায় রেখে নিয়মিত মাসিক আয়ের সুবিধা পান।":"Get regular monthly income while your investment stays.",
+"আপনার SIP কত হতে পারে?":"How much can your SIP become?","আমরা কারা?":"Who are we?",
+"সিদ্ধি ফাইন্যান্সিয়াল কনসালট্যান্সি কলকাতার একটি বিশ্বস্ত AMFI সার্টিফাইড মিউচুয়াল ফান্ড পরিষেবা প্রদানকারী। আমাদের লক্ষ্য হল প্রতিটি পরিবারকে তাদের আর্থিক লক্ষ্য অর্জনে সহায়তা করা।":"Siddhi Financial Consultancy is a trusted AMFI-certified mutual fund service in Kolkata. Our goal is to help every family reach their money goals.",
+"ব্যক্তিগতকৃত আর্থিক পরামর্শ":"Personal money advice","দীর্ঘমেয়াদী সম্পর্ক গড়ে তোলা":"Long-term relationship","নিয়মিত পোর্টফোলিও আপডেট":"Regular portfolio updates",
+"আজই কথা বলুন":"Talk to us today","ফোন করুন":"Call us","ইমেইল করুন":"Email us","আমাদের পেজ ভিজিট করুন":"Visit our Page","ঠিকানা":"Address","ব্যবসার সময়":"Business Hours"
+};
+let lang='bn';const orig=new Map();
+function toggleLang(){
+ lang=lang==='bn'?'en':'bn';
+ document.getElementById('langBtn').textContent=lang==='bn'?'EN':'বাংলা';
+ document.querySelectorAll('h2,h3,h4,p,a,small,li,div.stat').forEach(el=>{
+   if(el.children.length===0||el.tagName==='H2'){
+     const t=el.textContent.trim();
+     if(!orig.has(el))orig.set(el,el.innerHTML);
+     if(lang==='en'&&EN[t])el.textContent=EN[t];
+     else if(lang==='bn')el.innerHTML=orig.get(el);
+   }
+ });
+}
 </script>
 </body>
 </html>
